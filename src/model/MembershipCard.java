@@ -4,15 +4,15 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public class MembershipCard {
-    private final String id;
+    private String id;
     private String memberId;
     private String packageId;
     private LocalDate startDate;
     private LocalDate endDate;
     private boolean isActive;
 
-    public MembershipCard(String memberId, String packageId, LocalDate startDate, LocalDate endDate) {
-        this.id = UUID.randomUUID().toString();
+    public MembershipCard(String id, String memberId, String packageId, LocalDate startDate, LocalDate endDate) {
+        setId(id);
         setMemberId(memberId);
         setPackageId(packageId);
         setStartDate(startDate);
@@ -20,6 +20,12 @@ public class MembershipCard {
         this.isActive = true;
     }
 
+    public void setId(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("ID cannot be empty.");
+        }
+        this.id = id;
+    }
     public String getId() {
         return id;
     }

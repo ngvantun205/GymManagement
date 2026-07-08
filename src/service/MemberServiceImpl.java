@@ -1,0 +1,95 @@
+package service;
+
+import model.Member;
+import model.NormalMember;
+import model.VipMember;
+import repository.IRepository;
+import util.FileHandler;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.UUID;
+
+public class MemberServiceImpl implements IMemberService{
+    private final Path memberFilePath;
+    private final IRepository<Member, String> memberRepository;
+    public MemberServiceImpl(IRepository<Member, String> memberRepository, Path memberFilePath){
+        this.memberRepository = memberRepository;
+        this.memberFilePath = memberFilePath;
+    }
+    @Override
+    public void createMember(String name, String phone, String email, double discountRate) throws Exception {
+            Member newMember = new VipMember(UUID.randomUUID().toString(), name, phone, email, discountRate);
+            memberRepository.create(newMember);
+            persistMemberToFile(newMember.getId());
+    }
+    public void createMember(String name, String phone, String email) throws Exception {
+        Member newMember = new NormalMember(UUID.randomUUID().toString(), name, phone, email);
+        memberRepository.create(newMember);
+        persistMemberToFile(newMember.getId());
+    }
+    @Override
+    public List<Member> readAllMember() {
+        return memberRepository.readAll();
+    }
+
+    @Override
+    public Member checkoutMember(String id) throws Exception {
+       return memberRepository.readById(id);
+    }
+
+    @Override
+    public void updateMember(String id, String name, String phone, String email) throws Exception {
+        memberRepository.update(id, new NormalMember(id, name, phone, email) );
+    }
+
+    @Override
+    public void updateMember(String id, String name, String phone, String email, double discountRate) throws Exception {
+        memberRepository.update(id, new VipMember(id, name, phone, email, discountRate));
+    }
+    @Override
+    public void deleteMember(String id) throws Exception {
+        memberRepository.delete(id);
+    }
+    private void persistMemberToFile(String memberId) throws Exception{
+        if(memberFilePath == null)
+            return;
+
+        try {
+            FileHandler.writeToCsvFile(memberFilePath, memberRepository.readAll(), this::serializeMemberForCsv);
+        } catch (IOException ioException) {
+            memberRepository.delete(memberId);
+            throw new IOException("Failed to persist member to file: " + memberFilePath, ioException);
+
+        }
+    }
+    private String serializeMemberForCsv(Member createdMember){
+        if(createdMember instanceof NormalMember normalMember){
+            return String.join(",",
+                    "NormalMember",
+                    FileHandler.csvEscape(normalMember.getId()),
+                    FileHandler.csvEscape(normalMember.getName()),
+                    String.valueOf(normalMember.getPhone()),
+                    String.valueOf(normalMember.getEmail()),
+                    String.valueOf(normalMember.getJoinDate()));
+        }
+        else if (createdMember instanceof VipMember vipMember){
+            return String.join(",",
+                    "VIPMember",
+                    FileHandler.csvEscape(vipMember.getId()),
+                    FileHandler.csvEscape(vipMember.getName()),
+                    String.valueOf(vipMember.getPhone()),
+                    String.valueOf(vipMember.getEmail()),
+                    String.valueOf(vipMember.getJoinDate()),
+                    String.valueOf(vipMember.getDiscountRate()));
+        }
+         return String.join(",",
+                    "Member",
+                    FileHandler.csvEscape(createdMember.getId()),
+                    FileHandler.csvEscape(createdMember.getName()),
+                    String.valueOf(createdMember.getPhone()),
+                    String.valueOf(createdMember.getEmail()),
+                    String.valueOf(createdMember.getJoinDate()));
+    }
+}

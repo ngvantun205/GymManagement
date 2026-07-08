@@ -1,22 +1,25 @@
 package model;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 public abstract class Member {
-    private final String id;
+    private String id;
     private String name;
     private String phone;
     private String email;
-    private String joinDate;
+    private LocalDate joinDate;
 
-    public Member(String name, String phone, String email, String joinDate) {
-        this.id = UUID.randomUUID().toString();
+    public Member(String id, String name, String phone, String email) {
+        setId(id);
         setName(name);
         setPhone(phone);
         setEmail(email);
-        setJoinDate(joinDate);
+        this.joinDate = LocalDate.now();
     }
-
+    public void setId(String id){
+        this.id = id;
+    }
     public String getId() {
         return id;
     }
@@ -54,15 +57,8 @@ public abstract class Member {
         this.email = email.trim();
     }
 
-    public String getJoinDate() {
+    public LocalDate getJoinDate() {
         return joinDate;
-    }
-
-    public void setJoinDate(String joinDate) {
-        if (joinDate == null || joinDate.trim().isEmpty()) {
-            throw new IllegalArgumentException("Join date cannot be empty.");
-        }
-        this.joinDate = joinDate.trim();
     }
 
     public abstract double calculateMembershipFee(double basePrice);

@@ -7,17 +7,20 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public abstract class GenericRepository<T, ID> implements  IRepository<T, ID> {
+public abstract class GenericRepository<T, ID> implements IRepository<T, ID> {
 
     private final Map<ID, T> storage;
-    public GenericRepository(){
+
+    public GenericRepository() {
         this.storage = new LinkedHashMap<>();
     }
+
     protected abstract ID getId(T entity);
+
     @Override
     public void create(T entity) throws Exception {
         ID id = getId(entity);
-        if(storage.containsKey(id))
+        if (storage.containsKey(id))
             throw new DuplicateException("Duplicate id: " + id);
         storage.put(id, entity);
     }

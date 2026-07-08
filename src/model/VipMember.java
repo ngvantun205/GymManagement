@@ -3,10 +3,11 @@ package model;
 public class VipMember extends Member {
     private double discountRate;
 
-    public VipMember(String name, String phone, String email, String joinDate, double discountRate) {
-        super(name, phone, email, joinDate);
+    public VipMember(String id, String name, String phone, String email, double discountRate) {
+        super(id, name, phone, email);
         setDiscountRate(discountRate);
     }
+
 
     public double getDiscountRate() {
         return discountRate;

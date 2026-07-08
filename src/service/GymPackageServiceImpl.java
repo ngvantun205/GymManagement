@@ -3,17 +3,28 @@ package service;
 import model.GymPackage;
 import repository.GenericRepository;
 import repository.IRepository;
+import util.FileHandler;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.UUID;
+
+import static util.FileHandler.csvEscape;
 
 public class GymPackageServiceImpl implements IGymPackageService{
+    private final Path gymPackageFilePath;
     private final IRepository<GymPackage, String> gymPackageRepository;
-    public GymPackageServiceImpl(IRepository<GymPackage, String> gymPackageRepository ){
+    public GymPackageServiceImpl(IRepository<GymPackage, String> gymPackageRepository, Path gymPackageFilePath){
         this.gymPackageRepository = gymPackageRepository;
+        this.gymPackageFilePath = gymPackageFilePath;
     }
     @Override
     public void createGymPackage(String name, int durationMonts, double price) throws Exception {
-        gymPackageRepository.create(new GymPackage(name, durationMonts, price));
+        String id = UUID.randomUUID().toString();
+        GymPackage newPackage = new GymPackage(id, name, durationMonts, price);
+        gymPackageRepository.create(newPackage);
+        persistGymPackgeToFile(newPackage.getId());
     }
 
     @Override
@@ -27,15 +38,24 @@ public class GymPackageServiceImpl implements IGymPackageService{
     }
 
     @Override
-    public void updateGymPackage(String id, GymPackage gymPackage) throws Exception{
-        gymPackageRepository.update(id, gymPackage);
+    public void updateGymPackage(String id, String name, int durationMonths, double price) throws Exception{
+        gymPackageRepository.update(id, new GymPackage(id, name, durationMonths, price));
     }
 
     @Override
     public void deleteGymPackage(String id) throws Exception {
         gymPackageRepository.delete(id);
     }
-
+    private void persistGymPackgeToFile(String gymPackageId) throws Exception{
+        if(gymPackageFilePath == null)
+            return;
+        try{
+            FileHandler.writeToCsvFile(gymPackageFilePath, gymPackageRepository.readAll(), this :: serializeGymPackageForCsv);
+        } catch (IOException ioException) {
+            gymPackageRepository.delete(gymPackageId);
+            throw new IOException("Failed to persist gym package to file: " + gymPackageFilePath, ioException);
+        }
+    }
     private String serializeGymPackageForCsv(GymPackage gymPackage){
         return String.join(",",
                 "Gym Package",
@@ -44,13 +64,7 @@ public class GymPackageServiceImpl implements IGymPackageService{
                 String.valueOf(gymPackage.getDurationMonths()),
                 String.valueOf(gymPackage.getPrice()));
     }
-    private String csvEscape(String value) {
-        if (value == null) {
-            return "";
-        }
-        if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
-            return "\"" + value.replace("\"", "\"\"") + "\"";
-        }
-        return value;
-    }
+
+
+
 }

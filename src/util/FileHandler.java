@@ -39,4 +39,14 @@ public class FileHandler {
         readTextFromFile(path, csvParser);
     }
 
+    public static String csvEscape(String value) {
+        if (value == null) {
+            return "";
+        }
+        if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
+    }
+
 }

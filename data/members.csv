@@ -1,0 +1,10 @@
+NormalMember,ab8214bc-9ed9-4396-bee7-26ccc1dd1fbf,Nguyen Van Tuan,0345678910,vantuan2012@gmail.com,2026-07-08
+NormalMember,2d9f5295-39fd-4d85-a384-f1c72ee96ad3,Tran Thi Lan,0912345678,lan.tran@gmail.com,2026-07-08
+NormalMember,fb8b89cd-cf40-4657-978a-284b20649874,Le Minh Anh,0987654321,minhanh@gmail.com,2026-07-08
+NormalMember,5c833075-d4fe-46e6-843e-1b4753310334,Pham Quoc Bao,0901122334,quocbao@gmail.com,2026-07-08
+NormalMember,636585e2-992f-4454-bef4-1cb3e369df42,Hoang Gia Huy,0933445566,giahuy@gmail.com,2026-07-08
+VIPMember,5114e022-6373-4945-b247-09f1380d1d87,Nguyen Thi Hoa,0977111222,hoa.vip@gmail.com,2026-07-08,0.1
+VIPMember,cd3ff448-1f3b-4ecf-a0af-0ed98c7516fb,Do Van Nam,0966333444,nam.vip@gmail.com,2026-07-08,0.15
+VIPMember,6362b37c-d173-4ba4-9f90-a7cf882b9787,Bui Thanh Son,0955222333,son.vip@gmail.com,2026-07-08,0.2
+VIPMember,1eaf1ed7-4bb6-46c4-9624-e046d51f5d01,Vo Minh Chau,0944111222,chau.vip@gmail.com,2026-07-08,0.05
+VIPMember,bdd97736-f5bd-4db9-bf7b-9e331bc9bece,Dang Quang Hieu,0922555777,hieu.vip@gmail.com,2026-07-08,0.25

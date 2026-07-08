@@ -8,13 +8,19 @@ public class GymPackage {
     private int durationMonths;
     private double price;
 
-    public GymPackage( String name, int durationMonths, double price) {
-        this.id =  UUID.randomUUID().toString();
+    public GymPackage(String id, String name, int durationMonths, double price) {
+        setId(id);
         setName(name);
         setDurationMonths(durationMonths);
         setPrice(price);
     }
 
+    public void setId(String id){
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("Package ID cannot be empty.");
+        }
+        this.id = id;
+    }
     public String getId() {
         return id;
     }

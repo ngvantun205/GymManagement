@@ -1,9 +1,8 @@
 package model;
 
-public abstract class NormalMember extends Member {
-
-    public NormalMember(String name, String phone, String email, String joinDate) {
-        super(name, phone, email, joinDate);
+public class NormalMember extends Member {
+    public NormalMember(String id, String name, String phone, String email) {
+        super(id, name, phone, email);
     }
 
     @Override
