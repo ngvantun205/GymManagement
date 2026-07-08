@@ -11,13 +11,13 @@ public class MembershipCard {
     private LocalDate endDate;
     private boolean isActive;
 
-    public MembershipCard(String id, String memberId, String packageId, LocalDate startDate, LocalDate endDate) {
+    public MembershipCard(String id, String memberId, String packageId, LocalDate startDate, LocalDate endDate, boolean isActive) {
         setId(id);
         setMemberId(memberId);
         setPackageId(packageId);
         setStartDate(startDate);
         setEndDate(endDate);
-        this.isActive = true;
+        setIsActive(isActive);
     }
 
     public void setId(String id) {
@@ -78,9 +78,10 @@ public class MembershipCard {
         return isActive;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
-    }
+    public void setIsActive(boolean isActive) {this.isActive = isActive;}
+
+    public boolean getIsActive() {return this.isActive;}
+
     public String getStatus(){
         if(this.isActive) return "Đã kích hoạt";
         else return "Chưa kích hoạt";

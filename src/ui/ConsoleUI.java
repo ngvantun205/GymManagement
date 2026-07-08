@@ -1,12 +1,4 @@
 package ui;
-
-import model.GymPackage;
-import model.MembershipCard;
-import service.IGymPackageService;
-import service.IMembershipCardService;
-
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class ConsoleUI {
@@ -24,9 +16,9 @@ public class ConsoleUI {
 
     public void start(){
 
-        /*gymPackageConsoleUI.seedGymPackageData();
-        membershipCardConsoleUI.seedMembershipCardsData();
-        memberConsoleUI.seedMemberData();*/
+        //gymPackageConsoleUI.seedGymPackageData();
+        //membershipCardConsoleUI.seedMembershipCardsData();
+        //memberConsoleUI.seedMemberData();
 
         boolean running = true;
         while(running) {

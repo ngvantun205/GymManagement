@@ -68,4 +68,15 @@ public class ReadRequiredInput {
             }
         }
     }
+    public static boolean readBoolean(String prompt){
+        while (true){
+            System.out.print(prompt);
+            String raw = scanner.nextLine().trim();
+            try{
+                return Boolean.parseBoolean(raw);
+            } catch (Exception ex) {
+                System.out.println("Invalid date format. true of false.");
+            }
+        }
+    }
 }

@@ -1,5 +1,7 @@
 package util;
 
+import model.GymPackage;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -35,8 +37,8 @@ public class FileHandler {
     public static <T> void writeToCsvFile(Path path, List<T> data, Function<T, String> csvMapper) throws IOException{
         writeToTextFile(path, data, csvMapper);
     }
-    public static <T> void readTextFromCsvFile(Path path, Function<String, T> csvParser) throws IOException{
-        readTextFromFile(path, csvParser);
+    public static <T> List<T> readTextFromCsvFile(Path path, Function<String, T> csvParser) throws IOException {
+        return readTextFromFile(path, csvParser);
     }
 
     public static String csvEscape(String value) {
@@ -49,4 +51,29 @@ public class FileHandler {
         return value;
     }
 
+    public static String[] parseCsvLine(String csvLine) {
+        List<String> result = new ArrayList<>();
+        boolean inQuotes = false;
+        StringBuilder currentField = new StringBuilder();
+
+        for (int i = 0; i < csvLine.length(); i++) {
+            char c = csvLine.charAt(i);
+            if (c == '"') {
+                // Nếu gặp 2 dấu ngoặc kép liên tiếp "" (đã được escape từ hàm csvEscape)
+                if (inQuotes && i + 1 < csvLine.length() && csvLine.charAt(i + 1) == '"') {
+                    currentField.append('"');
+                    i++; // Bỏ qua dấu ngoặc kép tiếp theo
+                } else {
+                    inQuotes = !inQuotes; // Đảo trạng thái đang ở trong/ngoài ngoặc kép
+                }
+            } else if (c == ',' && !inQuotes) {
+                result.add(currentField.toString());
+                currentField.setLength(0); // Reset bộ đệm cột mới
+            } else {
+                currentField.append(c);
+            }
+        }
+        result.add(currentField.toString());
+        return result.toArray(new String[0]);
+    }
 }

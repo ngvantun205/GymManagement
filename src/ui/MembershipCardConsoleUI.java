@@ -93,8 +93,9 @@ public class MembershipCardConsoleUI {
         String gymPackageId = ReadRequiredInput.readRequiredString("Gym Package ID");
         LocalDate startDate = ReadRequiredInput.readDate("start date: ");
         LocalDate endDate = ReadRequiredInput.readDate("end date: ");
+        boolean isActive = ReadRequiredInput.readBoolean("is active");
         try{
-            membershipCardService.updateMembershipCard(id, memberId, gymPackageId, startDate, endDate);
+            membershipCardService.updateMembershipCard(id, memberId, gymPackageId, startDate, endDate, isActive);
             System.out.println("Update membership card successfully!");
         } catch (Exception e) {
             System.out.println("Update membership card failed! ERROR: " + e.toString());
