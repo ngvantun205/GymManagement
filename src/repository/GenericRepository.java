@@ -1,6 +1,7 @@
 package repository;
 
 import exception.DuplicateException;
+import exception.NotExistException;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -37,11 +38,15 @@ public abstract class GenericRepository<T, ID> implements IRepository<T, ID> {
 
     @Override
     public void update(ID id, T entity) throws Exception {
+        if(storage.get(id) == null)
+            throw new NotExistException("Cannot find id " + id);
         storage.put(id, entity);
     }
 
     @Override
     public void delete(ID id) throws Exception {
+        if(storage.get(id) == null)
+            throw new NotExistException("Cannot find id " + id);
         storage.remove(id);
     }
 }

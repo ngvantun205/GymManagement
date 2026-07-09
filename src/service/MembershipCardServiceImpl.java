@@ -57,6 +57,19 @@ public class MembershipCardServiceImpl implements IMembershipCardService {
         persistMembershipCardToCsv(id);
     }
 
+    @Override
+    public List<MembershipCard> readActiveMembershipCard() {
+        return membershipCardRepository.readAll().stream().filter(m -> m.getIsActive()).toList();
+    }
+
+    @Override
+    public void activeOrDeactivateMembershipCard(String id) throws Exception{
+        var card = getMembershipCardById(id);
+        if(card.getIsActive())
+            card.setIsActive(false);
+        else card.setIsActive(true);
+    }
+
     private void persistMembershipCardToCsv(String id) throws Exception {
         if (membeshipCardFilePath == null)
             return;
@@ -92,7 +105,7 @@ public class MembershipCardServiceImpl implements IMembershipCardService {
     }
 
     private MembershipCard deserializeCsvToMembershipCard(String csvLine) {
-        if (csvLine == null | csvLine.trim().isEmpty())
+        if (csvLine == null || csvLine.trim().isEmpty())
             return null;
 
         String[] tokens = FileHandler.parseCsvLine(csvLine);

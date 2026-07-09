@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static util.FileHandler.csvEscape;
+import static util.FileHandler.parseCsvLine;
 
 public class GymPackageServiceImpl implements IGymPackageService {
     private final Path gymPackageFilePath;

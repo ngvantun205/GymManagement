@@ -11,4 +11,6 @@ public interface IMembershipCardService {
     MembershipCard getMembershipCardById(String id) throws Exception;
     void updateMembershipCard(String id, String memberId, String gymPackageId, LocalDate startDate, LocalDate endDate, boolean isActive) throws Exception;
     void deleteMembershipCard(String id) throws Exception;
+    List<MembershipCard> readActiveMembershipCard();
+    void activeOrDeactivateMembershipCard(String id) throws Exception;
 }

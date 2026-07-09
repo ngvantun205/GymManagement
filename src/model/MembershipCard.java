@@ -57,7 +57,7 @@ public class MembershipCard {
     }
 
     public void setStartDate(LocalDate startDate) {
-        if (startDate == null || startDate.isBefore(LocalDate.now())) {
+        if (startDate == null) {
             throw new IllegalArgumentException("Start date cannot be empty.");
         }
         this.startDate = startDate;

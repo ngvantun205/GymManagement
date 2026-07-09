@@ -22,14 +22,18 @@ public class MembershipCardConsoleUI {
                     handleListMembershipCard();
                     break;
                 case 3:
+                    handleListActiveMembershipCard();
+                case 4:
                     handleDeleteMembershipCard();
                     break;
-                case 4:
+                case 5:
                     handleCheckoutMembershipCard();
                     break;
-                case 5:
+                case 6:
                     handleUpdateMembershipCard();
                     break;
+                case 7:
+
                 case 0:
                     running = false;
                     break;
@@ -41,9 +45,11 @@ public class MembershipCardConsoleUI {
     public void printMembershipCardMenu(){
         System.out.println("1. Create membership card");
         System.out.println("2. List membership card");
-        System.out.println("3. Delete membership card");
-        System.out.println("4. Checkout membership card");
-        System.out.println("5. Update membership card");
+        System.out.println("3. List active membership card");
+        System.out.println("4. Delete membership card");
+        System.out.println("5. Checkout membership card");
+        System.out.println("6. Update membership card");
+        System.out.println("7. Activate or Deactivate membership card");
         System.out.println("0. Exit");
         System.out.print("Choose: ");
     }
@@ -69,6 +75,13 @@ public class MembershipCardConsoleUI {
             System.out.println("ID: " + card.getId() + "; MemberID: " + card.getMemberId() + "; Gym Package ID: " + card.getPackageId() + "; Start Date: " + card.getStartDate() + "; End Date: " + card.getEndDate() + "; Status: " + card.getStatus());
         }
     }
+    private void handleListActiveMembershipCard(){
+        System.out.println("===== LIST ACTIVE MEMBERSHIP CARD =====");
+        var membershipCards = membershipCardService.readActiveMembershipCard();
+        for(var card : membershipCards){
+            System.out.println("ID: " + card.getId() + "; MemberID: " + card.getMemberId() + "; Gym Package ID: " + card.getPackageId() + "; Start Date: " + card.getStartDate() + "; End Date: " + card.getEndDate() + "; Status: " + card.getStatus());
+        }
+    }
     private void handleDeleteMembershipCard(){
         String id = ReadRequiredInput.readRequiredString("Membership Card ID to delete");
         try{
@@ -84,7 +97,7 @@ public class MembershipCardConsoleUI {
             var card = membershipCardService.getMembershipCardById(id);
             System.out.println("ID: " + card.getId() + "; MemberID: " + card.getMemberId() + "; Gym Package ID: " + card.getPackageId() + "; Start Date: " + card.getStartDate() + "; End Date: " + card.getEndDate() + "; Status: " + card.getStatus());
         } catch (Exception e){
-            System.out.println("ERROR: " + e.toString());
+            System.err.println("ERROR: " + e.toString());
         }
     }
     private void handleUpdateMembershipCard(){
@@ -98,7 +111,15 @@ public class MembershipCardConsoleUI {
             membershipCardService.updateMembershipCard(id, memberId, gymPackageId, startDate, endDate, isActive);
             System.out.println("Update membership card successfully!");
         } catch (Exception e) {
-            System.out.println("Update membership card failed! ERROR: " + e.toString());
+            System.err.println("Update membership card failed! ERROR: " + e.toString());
+        }
+    }
+    private void handleActivateOrDeactivateMembershipCard(){
+        String id = ReadRequiredInput.readRequiredString("id");
+        try {
+            membershipCardService.activeOrDeactivateMembershipCard(id);
+        } catch (Exception e){
+            System.err.println("ERROR: " + e);
         }
     }
 
