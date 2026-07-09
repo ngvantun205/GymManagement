@@ -2,6 +2,7 @@ package service;
 
 import model.Member;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IMemberService {

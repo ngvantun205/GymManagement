@@ -1,10 +1,12 @@
 package model;
 
+import java.time.LocalDate;
+
 public class VipMember extends Member {
     private double discountRate;
 
-    public VipMember(String id, String name, String phone, String email, double discountRate) {
-        super(id, name, phone, email);
+    public VipMember(String id, String name, String phone, String email, LocalDate joinDate, double discountRate) {
+        super(id, name, phone, email, joinDate);
         setDiscountRate(discountRate);
     }
 

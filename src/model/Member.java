@@ -10,12 +10,12 @@ public abstract class Member {
     private String email;
     private LocalDate joinDate;
 
-    public Member(String id, String name, String phone, String email) {
+    public Member(String id, String name, String phone, String email, LocalDate joinDate) {
         setId(id);
         setName(name);
         setPhone(phone);
         setEmail(email);
-        this.joinDate = LocalDate.now();
+        setJoinDate(joinDate);
     }
     public void setId(String id){
         this.id = id;
@@ -60,6 +60,7 @@ public abstract class Member {
     public LocalDate getJoinDate() {
         return joinDate;
     }
+    public void setJoinDate(LocalDate joinDate) {this.joinDate = joinDate;}
 
     public abstract double calculateMembershipFee(double basePrice);
 }

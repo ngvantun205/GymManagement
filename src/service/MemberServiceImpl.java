@@ -26,12 +26,12 @@ public class MemberServiceImpl implements IMemberService{
     }
     @Override
     public void createMember(String name, String phone, String email, double discountRate) throws Exception {
-            Member newMember = new VipMember(UUID.randomUUID().toString(), name, phone, email, discountRate);
+            Member newMember = new VipMember(UUID.randomUUID().toString(), name, phone, email, LocalDate.now(), discountRate);
             memberRepository.create(newMember);
             persistMemberToFile(newMember.getId());
     }
     public void createMember(String name, String phone, String email) throws Exception {
-        Member newMember = new NormalMember(UUID.randomUUID().toString(), name, phone, email);
+        Member newMember = new NormalMember(UUID.randomUUID().toString(), name, phone, email, LocalDate.now());
         memberRepository.create(newMember);
         persistMemberToFile(newMember.getId());
     }
@@ -47,12 +47,14 @@ public class MemberServiceImpl implements IMemberService{
 
     @Override
     public void updateMember(String id, String name, String phone, String email) throws Exception {
-        memberRepository.update(id, new NormalMember(id, name, phone, email) );
+        var member = memberRepository.readById(id);
+        memberRepository.update(id, new NormalMember(id, name, phone, email, member.getJoinDate()) );
     }
 
     @Override
     public void updateMember(String id, String name, String phone, String email, double discountRate) throws Exception {
-        memberRepository.update(id, new VipMember(id, name, phone, email, discountRate));
+        var member = memberRepository.readById(id);
+        memberRepository.update(id, new VipMember(id, name, phone, email, member.getJoinDate(), discountRate));
         persistMemberToFile(id);
     }
     @Override
@@ -129,9 +131,9 @@ public class MemberServiceImpl implements IMemberService{
         LocalDate joinDate = LocalDate.parse(tokens[5]);
 
         if (tokens.length < 7 || tokens[6] == null || tokens[6].trim().isEmpty()) {
-            return new NormalMember(id, name, phone, email);
+            return new NormalMember(id, name, phone, email, joinDate);
         } else {
-            return new VipMember(id, name, phone, email, Double.parseDouble(tokens[6]));
+            return new VipMember(id, name, phone, email, joinDate, Double.parseDouble(tokens[6]));
         }
     }
 }
